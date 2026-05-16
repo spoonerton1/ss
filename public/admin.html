@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>관리자 - 산삼 길드 길드전 족보</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>관리자</h1>
+        <p>족보 추가, 수정, 삭제</p>
+      </div>
+      <nav class="nav">
+        <a href="/" class="secondary">보기 화면</a>
+        <button id="logoutBtn" class="btn secondary" type="button">로그아웃</button>
+      </nav>
+    </header>
+
+    <main class="content">
+      <section id="loginPanel" class="panel login">
+        <h2>관리자 로그인</h2>
+        <form id="loginForm" class="form-grid">
+          <label class="field">
+            <span>비밀번호</span>
+            <input id="password" type="password" autocomplete="current-password" placeholder="관리자 비밀번호">
+          </label>
+          <button class="btn primary" type="submit">로그인</button>
+        </form>
+      </section>
+
+      <section id="adminPanel" hidden>
+        <div class="admin-layout">
+          <form id="itemForm" class="panel form-grid">
+            <h2 id="formTitle">새 족보 추가</h2>
+            <label class="field">
+              <span>상대덱</span>
+              <input id="opponentDeck" required placeholder="예: 오라엘">
+            </label>
+            <label class="field">
+              <span>내 덱</span>
+              <input id="myDeck" required placeholder="예: 오목레긴프">
+            </label>
+            <label class="field">
+              <span>스킬순서</span>
+              <input id="skillOrder" placeholder="예: 오1프21">
+            </label>
+            <label class="field">
+              <span>속공 여부</span>
+              <select id="speedStatus">
+                <option value="">미기재</option>
+                <option value="선속 필수">선속 필수</option>
+                <option value="속공 따면 좋음">속공 따면 좋음</option>
+                <option value="X">X</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>템세팅</span>
+              <textarea id="itemSetting" placeholder="캐릭터별 장비 세팅"></textarea>
+            </label>
+            <label class="field">
+              <span>상세 설명 및 디테일</span>
+              <textarea id="detail" placeholder="주의할 점, 대체 운영, 세부 조건"></textarea>
+            </label>
+            <div class="form-actions">
+              <button id="submitBtn" class="btn primary" type="submit">추가</button>
+              <button id="cancelEditBtn" class="btn ghost" type="button" hidden>수정 취소</button>
+            </div>
+          </form>
+
+          <section class="panel">
+            <h2>데이터 관리</h2>
+            <div class="toolbar">
+              <label class="field">
+                <span>관리자 검색</span>
+                <input id="adminSearch" type="search" placeholder="상대덱, 내 덱, 세팅 검색">
+              </label>
+              <button id="exportBtn" class="btn ghost" type="button">백업 다운로드</button>
+              <label class="btn ghost" for="importInput">JSON 가져오기</label>
+              <input id="importInput" type="file" accept="application/json,.json" hidden>
+            </div>
+            <div class="statline">
+              <strong id="adminCount">0개 표시</strong>
+              <span>삭제/가져오기 전에는 자동 백업됩니다.</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No.</th>
+                    <th>상대덱</th>
+                    <th>내 덱</th>
+                    <th>스킬순서</th>
+                    <th>템세팅</th>
+                    <th>속공 여부</th>
+                    <th>관리</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+      <p id="notice" class="notice"></p>
+    </main>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+{
+  "updatedAt": "2026-05-16T14:10:10.615Z",
+  "items": [
+    {
+      "id": "f55de209-21cb-45b5-95b4-29332e4e4018",
+      "opponentDeck": "트겔에",
+      "myDeck": "밀멜레",
+      "skillOrder": "밀2멜2프2",
+      "itemSetting": "밀리아 주술사 방효받받 / 멜키르 복수자 효공효효 / 레긴 추적자 치피약효효",
+      "speedStatus": "선속 필수",
+      "detail": "밀리아 즉반 / 멜키르 불사",
+      "updatedAt": "2026-05-16T13:51:11.568Z"
+    },
+    {
+      "id": "dbbf07e8-59e2-43d0-ac32-54b44b791fb8",
+      "opponentDeck": "트겔에",
+      "myDeck": "초프키",
+      "skillOrder": "초2프21",
+      "itemSetting": "초선 주술사 속 1순위 / 프레이야 추적자 약치공공 / 키리엘 추적자 약치공공",
+      "speedStatus": "선속 필수",
+      "detail": "초선 주술사 줌으로써 갤두 패시브 저항",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "7ebd7cc5-0f35-426a-b8f0-12532cdf85a5",
+      "opponentDeck": "트겔미",
+      "myDeck": "아멜란드파이",
+      "skillOrder": "여1파2란2",
+      "itemSetting": "",
+      "speedStatus": "",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "61cff642-6a11-4210-ae09-f06d51c7f457",
+      "opponentDeck": "트겔미",
+      "myDeck": "초프키",
+      "skillOrder": "초2프2키1",
+      "itemSetting": "초선 주술사 속 1순위 / 프레이야 추적자 약치공공 / 키리엘 추적자 약치공공",
+      "speedStatus": "선속 필수",
+      "detail": "초선 주술사 줌으로써 갤두 패시브 저항",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "0210e3e1-b666-4d04-89fa-681b64968f09",
+      "opponentDeck": "트겔미",
+      "myDeck": "오레성",
+      "skillOrder": "오1레2성1",
+      "itemSetting": "멜페로, 주술사로 효저 상쇄되기 때문에 극딜 셋",
+      "speedStatus": "X",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "08c95d01-9452-4fa6-a2cf-9a9ed0f4f067",
+      "opponentDeck": "여쁘란",
+      "myDeck": "프바키",
+      "skillOrder": "바1프21",
+      "itemSetting": "바네사 추적자 약치공공 효적 40 / 프레이야 약치효효 / 키리엘 추적자 약치공공",
+      "speedStatus": "선속 필수",
+      "detail": "선속 필수 키리엘 전열 필수 란드 스킬 씹기용, 키리엘 전열 벨런스진영",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "b6e55870-802c-4369-bd61-958ae359c19c",
+      "opponentDeck": "여쁘란",
+      "myDeck": "여태쁘",
+      "skillOrder": "태2쁘1여1",
+      "itemSetting": "태오 추적자 효효공공 / 쁘 추적자 약치공공 / 여포 추적자 암살자 약치100",
+      "speedStatus": "선속 필수",
+      "detail": "태오 효적 줌으로써 상대 효저 란드, 브브 껍질 지우기용 -> 상대 브브 란드 효저 세팅 확인 되면 라드 방덱으로 날먹 가능",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "12d200df-90a6-45be-bdbe-f2c92e8c7ff3",
+      "opponentDeck": "여쁘란",
+      "myDeck": "라트첸",
+      "skillOrder": "라1트2챈2",
+      "itemSetting": "라드성기사 방방받받 막기최대 / 트루드 추적자 약공받받 막기 최소 60 / 챈슬러 수문장 방방받받 막기 최대",
+      "speedStatus": "X",
+      "detail": "트루드 막기 60으로 란드 패시브 저항",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "88ec17aa-5519-4bf3-b432-780e500a75b7",
+      "opponentDeck": "여쁘란",
+      "myDeck": "오공라드챈슬러",
+      "skillOrder": "오2라1챈2",
+      "itemSetting": "라드 성기사 방방받받 막기 최대 / 오공 추적자 공약받받 막기최대 / 챈슬러 수문장 방방받받 막기최대",
+      "speedStatus": "속공 따면 좋음",
+      "detail": "상대 극내실이 확인이 되면 속공 좀 올려서 오공 2스로 변신 후 cc 저항으로 날먹 가능",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "a9b1f6c8-2af6-4ae1-88e3-4b517d198405",
+      "opponentDeck": "여쁘란",
+      "myDeck": "라챈스",
+      "skillOrder": "라1챈2스2",
+      "itemSetting": "라드 성기사 방방받받 막시 최대 / 챈슬러 수문장 방방받받 막기최대 / 스파이크 수문장 생생받받 막기최대",
+      "speedStatus": "X",
+      "detail": "대랄 많을때 가능",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "79ccbe1e-ca80-4234-b8c5-b992b6aa21d8",
+      "opponentDeck": "여쁘파",
+      "myDeck": "라트첸",
+      "skillOrder": "라1트2챈2",
+      "itemSetting": "라드성기사 방방받받 막기최대 / 트루드 추적자 약공받받 막기 40 / 챈슬러 수문장 방방받받 막기 최대",
+      "speedStatus": "X",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "11bc9e6f-c2b0-429a-a01c-96c436fffdf1",
+      "opponentDeck": "여쁘파",
+      "myDeck": "오공라드챈슬러",
+      "skillOrder": "오2라1챈2",
+      "itemSetting": "라드 성기사 방방받받 막기 최대 / 오공 추적자 공약받받 막기최대 / 챈슬러 수문장 방방받받 막기최대",
+      "speedStatus": "속공 따면 좋음",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "6f83d198-d941-48fe-ab2b-d087ddbcd959",
+      "opponentDeck": "밀프레",
+      "myDeck": "여쁘란",
+      "skillOrder": "여1쁘1여2",
+      "itemSetting": "",
+      "speedStatus": "선속 필수",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "853b185c-dbea-4923-8ad3-8b360245ba34",
+      "opponentDeck": "밀프레",
+      "myDeck": "프바키",
+      "skillOrder": "",
+      "itemSetting": "",
+      "speedStatus": "선속 필수",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "42de651e-04c4-40dc-bac7-9ee88b65a24a",
+      "opponentDeck": "오라엘",
+      "myDeck": "여파란",
+      "skillOrder": "여1파2란2",
+      "itemSetting": "여포 약치100 / 란드 치100약60 / 파이 ?",
+      "speedStatus": "선속 필수",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "a8aa5a52-f72a-42b2-bfa3-6d86c156e720",
+      "opponentDeck": "오라엘",
+      "myDeck": "오목레긴프",
+      "skillOrder": "오1프21",
+      "itemSetting": "오목 추적자 약치공공 / 레긴 추적자 공or치피 공공 / 프레이야 약치공공",
+      "speedStatus": "선속 필수",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "b465441a-66d2-4c4a-9d64-525ee25fd572",
+      "opponentDeck": "오라엘",
+      "myDeck": "오목 초선 키리엘",
+      "skillOrder": "초1오1키1",
+      "itemSetting": "오목 추적자 약치공공 / 키리엘 약치공공 / 초선 속 1순위",
+      "speedStatus": "선속 필수",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "ead335ba-e473-4580-8e62-3669cb435e68",
+      "opponentDeck": "오라엘",
+      "myDeck": "오공라드에이스 유 펫",
+      "skillOrder": "오2",
+      "itemSetting": "오공 추적자 공공받받 약100막기최대 / 라드 성기사 방방받받 막기 최대 / 에이스 수문장 방효받받 막기 최대",
+      "speedStatus": "선속 필수",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    },
+    {
+      "id": "1315d892-bcb3-428a-86ce-0f3384e3cf95",
+      "opponentDeck": "오라엘",
+      "myDeck": "미스트 아킬라 로지",
+      "skillOrder": "미2아1미1",
+      "itemSetting": "",
+      "speedStatus": "선속 필수",
+      "detail": "",
+      "updatedAt": "2026-05-16T13:51:11.569Z"
+    }
+  ]
+}
