@@ -36,6 +36,11 @@
           <form id="itemForm" class="panel form-grid">
             <h2 id="formTitle">새 족보 추가</h2>
             <label class="field">
+              <span>번호</span>
+              <input id="displayOrder" type="number" min="1" step="1" required placeholder="예: 20">
+            </label>
+            <p class="hint">중간 번호로 저장하면 기존 항목은 자동으로 뒤로 밀립니다.</p>
+            <label class="field">
               <span>상대덱</span>
               <input id="opponentDeck" required placeholder="예: 오라엘">
             </label>

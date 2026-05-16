@@ -79,8 +79,10 @@ async function readBody(req) {
 }
 
 function cleanItem(input, existingId = null) {
+  const parsedOrder = Number.parseInt(input.displayOrder ?? input.no ?? input.order ?? "", 10);
   return {
     id: existingId || input.id || crypto.randomUUID(),
+    displayOrder: Number.isFinite(parsedOrder) && parsedOrder > 0 ? parsedOrder : null,
     opponentDeck: String(input.opponentDeck || "").trim(),
     myDeck: String(input.myDeck || "").trim(),
     skillOrder: String(input.skillOrder || "").trim(),
@@ -95,6 +97,40 @@ function validateItem(item) {
   if (!item.opponentDeck) return "상대덱을 입력해 주세요.";
   if (!item.myDeck) return "내 덱을 입력해 주세요.";
   return null;
+}
+
+function itemOrder(item, index = 0) {
+  const order = Number.parseInt(item.displayOrder ?? "", 10);
+  return Number.isFinite(order) && order > 0 ? order : index + 1;
+}
+
+function normalizeOrders(items) {
+  return items
+    .sort((a, b) => itemOrder(a) - itemOrder(b))
+    .map((item, index) => ({ ...item, displayOrder: index + 1 }));
+}
+
+function insertItemWithOrder(items, item) {
+  const ordered = normalizeOrders(items);
+  const target = Math.min(Math.max(itemOrder(item), 1), ordered.length + 1);
+  ordered.splice(target - 1, 0, { ...item, displayOrder: target });
+  return normalizeOrders(ordered);
+}
+
+function updateItemWithOrder(items, itemId, nextItem) {
+  const ordered = normalizeOrders(items);
+  const currentIndex = ordered.findIndex((item) => item.id === itemId);
+  if (currentIndex === -1) return null;
+  ordered.splice(currentIndex, 1);
+  const target = Math.min(Math.max(itemOrder(nextItem), 1), ordered.length + 1);
+  ordered.splice(target - 1, 0, { ...nextItem, displayOrder: target });
+  return normalizeOrders(ordered);
+}
+
+function deleteItemWithOrder(items, itemId) {
+  const nextItems = normalizeOrders(items).filter((item) => item.id !== itemId);
+  if (nextItems.length === items.length) return null;
+  return normalizeOrders(nextItems);
 }
 
 async function ensureDataFile() {
@@ -148,9 +184,11 @@ async function createPostgresStore() {
       speed_status text not null default '',
       detail text not null default '',
       updated_at timestamptz not null default now(),
+      display_order integer,
       sort_order integer not null default 0
     )
   `);
+  await pool.query("alter table guild_items add column if not exists display_order integer");
 
   const { rows: countRows } = await pool.query("select count(*)::int as count from guild_items");
   if (countRows[0].count === 0) {
@@ -162,10 +200,10 @@ async function createPostgresStore() {
         const item = cleanItem(input, input.id);
         await pool.query(
           `insert into guild_items
-            (id, opponent_deck, my_deck, skill_order, item_setting, speed_status, detail, updated_at, sort_order)
-           values ($1,$2,$3,$4,$5,$6,$7,$8,$9)
+            (id, display_order, opponent_deck, my_deck, skill_order, item_setting, speed_status, detail, updated_at, sort_order)
+           values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
            on conflict (id) do nothing`,
-          [item.id, item.opponentDeck, item.myDeck, item.skillOrder, item.itemSetting, item.speedStatus, item.detail, item.updatedAt, index],
+          [item.id, item.displayOrder || index + 1, item.opponentDeck, item.myDeck, item.skillOrder, item.itemSetting, item.speedStatus, item.detail, item.updatedAt, index],
         );
       }
       if (seedItems.length) console.log(`Seeded ${seedItems.length} items into Postgres.`);
@@ -178,12 +216,13 @@ async function createPostgresStore() {
     kind: "postgres",
     async readData() {
       const { rows } = await pool.query(`
-        select id, opponent_deck, my_deck, skill_order, item_setting, speed_status, detail, updated_at
+        select id, display_order, opponent_deck, my_deck, skill_order, item_setting, speed_status, detail, updated_at
         from guild_items
-        order by sort_order asc, updated_at desc
+        order by coalesce(display_order, sort_order + 1) asc, sort_order asc, updated_at desc
       `);
       const items = rows.map((row) => ({
         id: row.id,
+        displayOrder: row.display_order,
         opponentDeck: row.opponent_deck,
         myDeck: row.my_deck,
         skillOrder: row.skill_order,
@@ -204,9 +243,9 @@ async function createPostgresStore() {
           const item = cleanItem(input, input.id);
           await client.query(
             `insert into guild_items
-              (id, opponent_deck, my_deck, skill_order, item_setting, speed_status, detail, updated_at, sort_order)
-             values ($1,$2,$3,$4,$5,$6,$7,now(),$8)`,
-            [item.id, item.opponentDeck, item.myDeck, item.skillOrder, item.itemSetting, item.speedStatus, item.detail, index],
+              (id, display_order, opponent_deck, my_deck, skill_order, item_setting, speed_status, detail, updated_at, sort_order)
+             values ($1,$2,$3,$4,$5,$6,$7,$8,now(),$9)`,
+            [item.id, item.displayOrder || index + 1, item.opponentDeck, item.myDeck, item.skillOrder, item.itemSetting, item.speedStatus, item.detail, index],
           );
         }
         await client.query("commit");
@@ -259,7 +298,7 @@ async function handleApi(req, res, url) {
     const item = cleanItem(await readBody(req));
     const error = validateItem(item);
     if (error) return sendJson(res, 400, { error });
-    data.items.unshift(item);
+    data.items = insertItemWithOrder(data.items, item);
     await store.writeData(data);
     return sendJson(res, 201, item);
   }
@@ -273,7 +312,9 @@ async function handleApi(req, res, url) {
     const item = cleanItem(await readBody(req), data.items[index].id);
     const error = validateItem(item);
     if (error) return sendJson(res, 400, { error });
-    data.items[index] = item;
+    const nextItems = updateItemWithOrder(data.items, data.items[index].id, item);
+    if (!nextItems) return sendJson(res, 404, { error: "항목을 찾지 못했습니다." });
+    data.items = nextItems;
     await store.writeData(data);
     return sendJson(res, 200, item);
   }
@@ -281,8 +322,8 @@ async function handleApi(req, res, url) {
   if (itemMatch && req.method === "DELETE") {
     if (!requireAdmin(req, res)) return;
     const data = await store.readData();
-    const nextItems = data.items.filter((item) => item.id !== itemMatch[1]);
-    if (nextItems.length === data.items.length) return sendJson(res, 404, { error: "항목을 찾지 못했습니다." });
+    const nextItems = deleteItemWithOrder(data.items, itemMatch[1]);
+    if (!nextItems) return sendJson(res, 404, { error: "항목을 찾지 못했습니다." });
     await store.writeData({ items: nextItems });
     return sendJson(res, 200, { ok: true });
   }
@@ -304,8 +345,9 @@ async function handleApi(req, res, url) {
     if (!items) return sendJson(res, 400, { error: "items 배열이 있는 JSON 파일만 가져올 수 있습니다." });
     const invalid = items.find(validateItem);
     if (invalid) return sendJson(res, 400, { error: invalid });
-    await store.writeData({ items });
-    return sendJson(res, 200, { ok: true, count: items.length });
+    const orderedItems = normalizeOrders(items);
+    await store.writeData({ items: orderedItems });
+    return sendJson(res, 200, { ok: true, count: orderedItems.length });
   }
 
   sendJson(res, 404, { error: "API를 찾지 못했습니다." });

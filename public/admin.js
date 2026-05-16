@@ -20,6 +20,12 @@ function norm(value) {
   return String(value || "").toLowerCase().replace(/\s+/g, "");
 }
 
+function itemNo(item, index = 0) {
+  return Number.isFinite(Number(item.displayOrder)) && Number(item.displayOrder) > 0
+    ? Number(item.displayOrder)
+    : index + 1;
+}
+
 function showNotice(message, ok = false) {
   const notice = $("#notice");
   notice.textContent = message || "";
@@ -46,12 +52,13 @@ async function checkSession() {
 
 async function loadItems() {
   const data = await api("/api/items");
-  adminState.items = data.items || [];
+  adminState.items = (data.items || []).sort((a, b) => itemNo(a) - itemNo(b));
   renderRows();
 }
 
 function formToItem() {
   return {
+    displayOrder: $("#displayOrder").value,
     opponentDeck: $("#opponentDeck").value,
     myDeck: $("#myDeck").value,
     skillOrder: $("#skillOrder").value,
@@ -62,6 +69,7 @@ function formToItem() {
 }
 
 function fillForm(item) {
+  $("#displayOrder").value = item?.displayOrder || "";
   $("#opponentDeck").value = item?.opponentDeck || "";
   $("#myDeck").value = item?.myDeck || "";
   $("#skillOrder").value = item?.skillOrder || "";
@@ -72,16 +80,23 @@ function fillForm(item) {
 
 function resetForm() {
   adminState.editingId = null;
-  fillForm(null);
+  fillForm({ displayOrder: nextDisplayOrder() });
   $("#formTitle").textContent = "새 족보 추가";
   $("#submitBtn").textContent = "추가";
   $("#cancelEditBtn").hidden = true;
 }
 
+function nextDisplayOrder() {
+  const maxOrder = adminState.items.reduce((max, item, index) => Math.max(max, itemNo(item, index)), 0);
+  return maxOrder + 1;
+}
+
 function filteredItems() {
   const query = norm(adminState.search);
-  if (!query) return adminState.items;
-  return adminState.items.filter((item) => norm(Object.values(item).join(" ")).includes(query));
+  const rows = query
+    ? adminState.items.filter((item) => norm(Object.values(item).join(" ")).includes(query))
+    : adminState.items;
+  return rows.sort((a, b) => itemNo(a) - itemNo(b));
 }
 
 function renderRows() {
@@ -89,7 +104,7 @@ function renderRows() {
   $("#adminCount").textContent = `${rows.length}개 표시 / 전체 ${adminState.items.length}개`;
   $("#adminBody").innerHTML = rows.length ? rows.map((item, index) => `
     <tr>
-      <td class="num">${index + 1}</td>
+      <td class="num">${itemNo(item, index)}</td>
       <td class="center deck">${escapeHtml(item.opponentDeck)}</td>
       <td class="center deck">${escapeHtml(item.myDeck)}</td>
       <td class="center">${escapeHtml(item.skillOrder)}</td>
@@ -113,6 +128,7 @@ $("#loginForm").addEventListener("submit", async (event) => {
     $("#password").value = "";
     showNotice("로그인했습니다.", true);
     await checkSession();
+    resetForm();
   } catch (error) {
     showNotice(error.message);
   }
@@ -129,8 +145,8 @@ $("#itemForm").addEventListener("submit", async (event) => {
       await api("/api/items", { method: "POST", body: JSON.stringify(item) });
       showNotice("추가했습니다.", true);
     }
-    resetForm();
     await loadItems();
+    resetForm();
   } catch (error) {
     showNotice(error.message);
   }
@@ -155,12 +171,13 @@ $("#adminBody").addEventListener("click", async (event) => {
 
   if (deleteId) {
     const item = adminState.items.find((entry) => entry.id === deleteId);
-    const ok = confirm(`[${item?.opponentDeck || ""} → ${item?.myDeck || ""}] 항목을 삭제할까요?`);
+    const ok = confirm(`[${itemNo(item)}. ${item?.opponentDeck || ""} → ${item?.myDeck || ""}] 항목을 삭제할까요?`);
     if (!ok) return;
     try {
       await api(`/api/items/${deleteId}`, { method: "DELETE" });
       showNotice("삭제했습니다. 삭제 전 데이터는 backups 폴더에 보관됩니다.", true);
       await loadItems();
+      resetForm();
     } catch (error) {
       showNotice(error.message);
     }
@@ -193,11 +210,13 @@ $("#importInput").addEventListener("change", async (event) => {
     const json = JSON.parse(text);
     const result = await api("/api/import", { method: "POST", body: JSON.stringify(json) });
     showNotice(`${result.count}개 항목을 가져왔습니다.`, true);
-    resetForm();
     await loadItems();
+    resetForm();
   } catch (error) {
     showNotice(error.message);
   }
 });
 
-checkSession().catch((error) => showNotice(error.message));
+checkSession()
+  .then(resetForm)
+  .catch((error) => showNotice(error.message));

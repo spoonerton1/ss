@@ -4,13 +4,19 @@ const state = {
   search: "",
   opponent: "all",
   speed: "all",
-  sort: "opponentDeck",
+  sort: "displayOrder",
 };
 
 const $ = (selector) => document.querySelector(selector);
 
 function norm(value) {
   return String(value || "").toLowerCase().replace(/\s+/g, "");
+}
+
+function itemNo(item, index = 0) {
+  return Number.isFinite(Number(item.displayOrder)) && Number(item.displayOrder) > 0
+    ? Number(item.displayOrder)
+    : index + 1;
 }
 
 function speedClass(value) {
@@ -32,7 +38,8 @@ function escapeHtml(value) {
 }
 
 function uniqueValues(key) {
-  return [...new Set(state.items.map((item) => item[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ko"));
+  return [...new Set(state.items.map((item) => item[key]).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, "ko"));
 }
 
 function fillSelect(select, values, label) {
@@ -52,6 +59,17 @@ async function loadItems() {
   applyFilters();
 }
 
+function compareItems(a, b) {
+  if (state.sort === "displayOrder") {
+    const order = itemNo(a) - itemNo(b);
+    if (order !== 0) return order;
+  } else {
+    const primary = String(a[state.sort] || "").localeCompare(String(b[state.sort] || ""), "ko");
+    if (primary !== 0) return primary;
+  }
+  return String(a.myDeck || "").localeCompare(String(b.myDeck || ""), "ko");
+}
+
 function applyFilters() {
   const query = norm(state.search);
   state.filtered = state.items.filter((item) => {
@@ -60,11 +78,7 @@ function applyFilters() {
     const matchOpponent = state.opponent === "all" || item.opponentDeck === state.opponent;
     const matchSpeed = state.speed === "all" || item.speedStatus === state.speed;
     return matchSearch && matchOpponent && matchSpeed;
-  }).sort((a, b) => {
-    const primary = String(a[state.sort] || "").localeCompare(String(b[state.sort] || ""), "ko");
-    if (primary !== 0) return primary;
-    return String(a.myDeck || "").localeCompare(String(b.myDeck || ""), "ko");
-  });
+  }).sort(compareItems);
   render();
 }
 
@@ -83,7 +97,7 @@ function render() {
 
   tbody.innerHTML = state.filtered.map((item, index) => `
     <tr>
-      <td class="num">${index + 1}</td>
+      <td class="num">${itemNo(item, index)}</td>
       <td class="center deck">${escapeHtml(item.opponentDeck)}</td>
       <td class="center deck">${escapeHtml(item.myDeck)}</td>
       <td class="center">${escapeHtml(item.skillOrder)}</td>
@@ -93,10 +107,10 @@ function render() {
     </tr>
   `).join("");
 
-  cards.innerHTML = state.filtered.map((item) => `
+  cards.innerHTML = state.filtered.map((item, index) => `
     <article class="card">
       <div class="card-head">
-        <h3>${escapeHtml(item.opponentDeck)} → ${escapeHtml(item.myDeck)}</h3>
+        <h3>${itemNo(item, index)}. ${escapeHtml(item.opponentDeck)} → ${escapeHtml(item.myDeck)}</h3>
         <span class="pill ${speedClass(item.speedStatus)}">${escapeHtml(item.speedStatus || "미기재")}</span>
       </div>
       <div class="meta">

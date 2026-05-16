@@ -206,12 +206,18 @@ td:last-child {
 
 th {
   position: sticky;
-  top: 74px;
+  top: 0;
   z-index: 5;
   background: var(--brand-2);
   color: #fff;
   text-align: center;
   font-size: 14px;
+}
+
+th:first-child,
+td:first-child {
+  width: 56px;
+  min-width: 56px;
 }
 
 tbody tr:nth-child(even) {
@@ -356,6 +362,13 @@ tbody tr:nth-child(even) {
   color: var(--danger);
   font-size: 13px;
   font-weight: 700;
+}
+
+.hint {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 .empty-state {

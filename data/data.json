@@ -1,8 +1,19 @@
 {
-  "updatedAt": "2026-05-16T14:10:10.615Z",
+  "updatedAt": "2026-05-16T14:51:58.677Z",
   "items": [
     {
+      "id": "a9deacd8-fc5e-4d38-b730-1155602eddd8",
+      "opponentDeck": "트겔에",
+      "myDeck": "오라챈",
+      "skillOrder": "챈2오21",
+      "itemSetting": "",
+      "speedStatus": "선속 필수",
+      "detail": "",
+      "updatedAt": "2026-05-16T14:51:58.675Z"
+    },
+    {
       "id": "f55de209-21cb-45b5-95b4-29332e4e4018",
+      "displayOrder": 1,
       "opponentDeck": "트겔에",
       "myDeck": "밀멜레",
       "skillOrder": "밀2멜2프2",
@@ -13,6 +24,7 @@
     },
     {
       "id": "dbbf07e8-59e2-43d0-ac32-54b44b791fb8",
+      "displayOrder": 2,
       "opponentDeck": "트겔에",
       "myDeck": "초프키",
       "skillOrder": "초2프21",
@@ -23,6 +35,7 @@
     },
     {
       "id": "7ebd7cc5-0f35-426a-b8f0-12532cdf85a5",
+      "displayOrder": 3,
       "opponentDeck": "트겔미",
       "myDeck": "아멜란드파이",
       "skillOrder": "여1파2란2",
@@ -33,6 +46,7 @@
     },
     {
       "id": "61cff642-6a11-4210-ae09-f06d51c7f457",
+      "displayOrder": 4,
       "opponentDeck": "트겔미",
       "myDeck": "초프키",
       "skillOrder": "초2프2키1",
@@ -43,6 +57,7 @@
     },
     {
       "id": "0210e3e1-b666-4d04-89fa-681b64968f09",
+      "displayOrder": 5,
       "opponentDeck": "트겔미",
       "myDeck": "오레성",
       "skillOrder": "오1레2성1",
@@ -53,6 +68,7 @@
     },
     {
       "id": "08c95d01-9452-4fa6-a2cf-9a9ed0f4f067",
+      "displayOrder": 6,
       "opponentDeck": "여쁘란",
       "myDeck": "프바키",
       "skillOrder": "바1프21",
@@ -63,6 +79,7 @@
     },
     {
       "id": "b6e55870-802c-4369-bd61-958ae359c19c",
+      "displayOrder": 7,
       "opponentDeck": "여쁘란",
       "myDeck": "여태쁘",
       "skillOrder": "태2쁘1여1",
@@ -73,6 +90,7 @@
     },
     {
       "id": "12d200df-90a6-45be-bdbe-f2c92e8c7ff3",
+      "displayOrder": 8,
       "opponentDeck": "여쁘란",
       "myDeck": "라트첸",
       "skillOrder": "라1트2챈2",
@@ -83,6 +101,7 @@
     },
     {
       "id": "88ec17aa-5519-4bf3-b432-780e500a75b7",
+      "displayOrder": 9,
       "opponentDeck": "여쁘란",
       "myDeck": "오공라드챈슬러",
       "skillOrder": "오2라1챈2",
@@ -93,6 +112,7 @@
     },
     {
       "id": "a9b1f6c8-2af6-4ae1-88e3-4b517d198405",
+      "displayOrder": 10,
       "opponentDeck": "여쁘란",
       "myDeck": "라챈스",
       "skillOrder": "라1챈2스2",
@@ -103,6 +123,7 @@
     },
     {
       "id": "79ccbe1e-ca80-4234-b8c5-b992b6aa21d8",
+      "displayOrder": 11,
       "opponentDeck": "여쁘파",
       "myDeck": "라트첸",
       "skillOrder": "라1트2챈2",
@@ -113,6 +134,7 @@
     },
     {
       "id": "11bc9e6f-c2b0-429a-a01c-96c436fffdf1",
+      "displayOrder": 12,
       "opponentDeck": "여쁘파",
       "myDeck": "오공라드챈슬러",
       "skillOrder": "오2라1챈2",
@@ -123,6 +145,7 @@
     },
     {
       "id": "6f83d198-d941-48fe-ab2b-d087ddbcd959",
+      "displayOrder": 13,
       "opponentDeck": "밀프레",
       "myDeck": "여쁘란",
       "skillOrder": "여1쁘1여2",
@@ -133,6 +156,7 @@
     },
     {
       "id": "853b185c-dbea-4923-8ad3-8b360245ba34",
+      "displayOrder": 14,
       "opponentDeck": "밀프레",
       "myDeck": "프바키",
       "skillOrder": "",
@@ -143,6 +167,7 @@
     },
     {
       "id": "42de651e-04c4-40dc-bac7-9ee88b65a24a",
+      "displayOrder": 15,
       "opponentDeck": "오라엘",
       "myDeck": "여파란",
       "skillOrder": "여1파2란2",
@@ -153,6 +178,7 @@
     },
     {
       "id": "a8aa5a52-f72a-42b2-bfa3-6d86c156e720",
+      "displayOrder": 16,
       "opponentDeck": "오라엘",
       "myDeck": "오목레긴프",
       "skillOrder": "오1프21",
@@ -163,6 +189,7 @@
     },
     {
       "id": "b465441a-66d2-4c4a-9d64-525ee25fd572",
+      "displayOrder": 17,
       "opponentDeck": "오라엘",
       "myDeck": "오목 초선 키리엘",
       "skillOrder": "초1오1키1",
@@ -173,6 +200,7 @@
     },
     {
       "id": "ead335ba-e473-4580-8e62-3669cb435e68",
+      "displayOrder": 18,
       "opponentDeck": "오라엘",
       "myDeck": "오공라드에이스 유 펫",
       "skillOrder": "오2",
@@ -183,6 +211,7 @@
     },
     {
       "id": "1315d892-bcb3-428a-86ce-0f3384e3cf95",
+      "displayOrder": 19,
       "opponentDeck": "오라엘",
       "myDeck": "미스트 아킬라 로지",
       "skillOrder": "미2아1미1",

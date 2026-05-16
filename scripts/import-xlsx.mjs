@@ -32,6 +32,7 @@ for (const row of rows.slice(2)) {
 
   items.push({
     id: crypto.randomUUID(),
+    displayOrder: items.length + 1,
     opponentDeck: currentOpponent,
     myDeck: normalizeText(myDeck),
     skillOrder: normalizeText(skillOrder),
